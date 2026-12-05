@@ -1,0 +1,33 @@
+table Department
+	lineageTag: 57aefb06-22c1-4006-8675-4a7969ac9267
+
+	column DepartmentGroupKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c4a5846b-5592-4a36-9f43-e1c38ac8cc1f
+		summarizeBy: none
+		sourceColumn: DepartmentGroupKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 0c853983-f705-4cce-9150-a245c076eaa2
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Department = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    fin_DimDepartment = Source{[Schema="fin",Item="DimDepartment"]}[Data]
+				in
+				    fin_DimDepartment
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,16 @@
+role 'Regional Manager'
+	modelPermission: read
+
+	tablePermission Organization = [Region] = LOOKUPVALUE ( UserRegion[Region], UserRegion[UserEmail], USERPRINCIPALNAME() )
+
+	tablePermission Territory =
+			[Territory Group] =
+			    SWITCH (
+			        LOOKUPVALUE ( UserRegion[Region], UserRegion[UserEmail], USERPRINCIPALNAME() ),
+			        "North America Operations", "North America",
+			        "European Operations",      "Europe",
+			        "Pacific Operations",       "Pacific"
+			    )
+
+	annotation PBI_Id = 8192ada00a844603bea0e38051c94bc7
+

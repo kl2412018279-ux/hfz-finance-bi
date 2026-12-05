@@ -1,0 +1,32 @@
+relationship AutoDetected_76728fb8-33cb-4047-97f5-8bb0f560bc79
+	fromColumn: Finance.AccountKey
+	toColumn: Account.AccountKey
+
+relationship AutoDetected_7bab6c97-de51-4e04-a3b7-0fb6ce2b9aa7
+	fromColumn: Finance.DateKey
+	toColumn: Date.DateKey
+
+relationship AutoDetected_8d204437-7e4a-4ed9-ba17-df33f66f8304
+	fromColumn: Sales.DateKey
+	toColumn: Date.DateKey
+
+relationship AutoDetected_2f3087b3-1c9e-4a6b-88c5-5c05d48d20c1
+	fromColumn: Finance.DepartmentGroupKey
+	toColumn: Department.DepartmentGroupKey
+
+relationship AutoDetected_f8babc16-2033-43c2-8a09-5ad6f1e02d73
+	fromColumn: Finance.OrganizationKey
+	toColumn: Organization.OrganizationKey
+
+relationship AutoDetected_b1e0189b-52e5-4cc9-a9b9-dfe125640804
+	fromColumn: Finance.ScenarioKey
+	toColumn: Scenario.ScenarioKey
+
+relationship AutoDetected_92b74a78-aeea-48cc-bb6d-dbaca4181f5f
+	fromColumn: Sales.ProductKey
+	toColumn: Product.ProductKey
+
+relationship AutoDetected_2cfa4d3c-9802-4f23-a0e7-5784787bfc35
+	fromColumn: Sales.SalesTerritoryKey
+	toColumn: Territory.SalesTerritoryKey
+

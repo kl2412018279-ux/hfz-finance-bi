@@ -1,0 +1,40 @@
+table 'Time Intelligence'
+	lineageTag: d862fdac-6716-4b50-883a-ef5fef4728c8
+
+	calculationGroup
+
+		calculationItem Current = SELECTEDMEASURE()
+
+		calculationItem YTD = CALCULATE ( SELECTEDMEASURE(), DATESYTD ( 'Date'[Date] ) )
+
+		calculationItem 'Last Year' = CALCULATE ( SELECTEDMEASURE(), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+		calculationItem 'YoY %' =
+				
+				VAR cur = SELECTEDMEASURE()
+				VAR ly  = CALCULATE ( SELECTEDMEASURE(), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+				RETURN DIVIDE ( cur - ly, ABS ( ly ) )
+
+			formatStringDefinition = "0.0%"
+
+	column Time
+		dataType: string
+		lineageTag: 2e154cde-e5c8-48f2-9fdb-6e4657c9c28d
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cca2be9-e4c3-4671-b8cb-3a772772094c
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Time Intelligence' = calculationGroup
+		mode: import
+

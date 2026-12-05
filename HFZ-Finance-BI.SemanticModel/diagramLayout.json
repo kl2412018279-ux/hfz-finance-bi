@@ -1,0 +1,177 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 116.71938752715116,
+        "y": 301.36562230683603
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1065.8870791308088,
+            "y": 20.717613762015276
+          },
+          "nodeIndex": "Account",
+          "nodeLineageTag": "633a1ab6-ba62-4b5c-9972-2693a8ef8ae0",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 400.65850706436413,
+            "y": 350.5102343154341
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "35ece532-13fc-4d0e-8bd9-3d5051b8b71d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 973.63215697507553,
+            "y": 343.40443270793503
+          },
+          "nodeIndex": "Department",
+          "nodeLineageTag": "57aefb06-22c1-4006-8675-4a7969ac9267",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 687.04296401636452,
+            "y": 452.62299923822161
+          },
+          "nodeIndex": "Finance",
+          "nodeLineageTag": "a5c0f4d5-ac9e-438c-82b7-b499f0fa2f89",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 971.5024462328937,
+            "y": 738.67447038958414
+          },
+          "nodeIndex": "Organization",
+          "nodeLineageTag": "136468b0-e7e7-4f18-97b8-d3a387f3f5d8",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 73.658536886694947,
+            "y": 352.2917249304835
+          },
+          "nodeIndex": "Product",
+          "nodeLineageTag": "efaac480-348d-4af1-a9b3-39bcc5b9cf7f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 337.06196442046485,
+            "y": 3.2622965482073596
+          },
+          "nodeIndex": "Sales",
+          "nodeLineageTag": "bd5b12a1-967e-4e6b-86d6-0ec3f96108be",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 623.6827437582009,
+            "y": -50
+          },
+          "nodeIndex": "Scenario",
+          "nodeLineageTag": "8d340760-8e9c-4ada-bbba-3014f1027362",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -39.113100862799342
+          },
+          "nodeIndex": "Territory",
+          "nodeLineageTag": "1da2d9de-7903-4cc1-87f9-15e6a0d2836d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1299.8870791308088,
+            "y": 418.33723519479213
+          },
+          "nodeIndex": "UserRegion",
+          "nodeLineageTag": "fd2067a2-6f64-4139-a1e6-21889c438482",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1533.8870791308088,
+            "y": 430.33723519479207
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "d210885e-959a-4f57-90b7-4e67745e0eef",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1767.8870791308088,
+            "y": 418.33723519479207
+          },
+          "nodeIndex": "Time Intelligence",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 12
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 69.68279871888906,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

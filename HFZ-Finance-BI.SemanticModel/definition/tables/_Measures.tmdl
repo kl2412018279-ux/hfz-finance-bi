@@ -1,0 +1,116 @@
+table _Measures
+	lineageTag: d210885e-959a-4f57-90b7-4e67745e0eef
+
+	measure Actual = CALCULATE ( SUM ( Finance[PnL Amount] ), Scenario[Scenario] = "Actual" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 5d7a851e-2ad2-4500-9a16-360693368de1
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Budget = CALCULATE ( SUM ( Finance[PnL Amount] ), Scenario[Scenario] = "Budget" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: e340efd2-5d72-4027-ab90-d2a588e22164
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Variance = [Actual] - [Budget]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: d669bebe-e72b-420d-b421-91d8c3e93c64
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Variance %' = DIVIDE ( [Variance], ABS ( [Budget] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6d298e2f-dc80-4f72-9a9a-a32d135714ad
+
+	measure 'Sales YoY %' = DIVIDE ( [Sales] - [Sales LY], [Sales LY] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 090982bb-1c52-4695-8910-f2e50c6c5506
+
+	measure 'Sales LY' = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: b0a89db1-eec1-469d-b046-520081325e62
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Orders = DISTINCTCOUNT ( Sales[SalesOrderNumber] )
+		formatString: 0
+		lineageTag: f5220d0f-a56a-41d9-a12c-7bcad65d3701
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f4adac14-a06a-4f35-aa3e-c3e3a26898b8
+
+	measure 'Actual Rolling 12M' = CALCULATE ( [Actual], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: fd9ab3eb-d8a2-4d5c-bb75-4e625c5584c4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY %' = DIVIDE ( [Actual] - [Actual LY], ABS ( [Actual LY] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7ae5aefc-bd72-4ddc-b269-82c8f7dbdea8
+
+	measure 'Actual LY' = CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 70dffd07-99e0-4dbd-ab3b-3ded47bb7c8e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Actual YTD' = TOTALYTD ( [Actual], 'Date'[Date] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 5cc30614-fb6e-4175-94a0-cfbb2cd556e6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Margin %' = DIVIDE ( [Actual], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fc8f4c8f-f16f-426f-af0e-6ecb2674a0ae
+
+	measure Expenses = - CALCULATE ( [Actual], Account[Account Type] = "Expenditures" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 52403de4-a18b-42f0-9a59-8dbadcdb906a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Revenue = CALCULATE ( [Actual], Account[Account Type] = "Revenue" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: ec276c4f-e008-4790-9a93-23ab3f3297da
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' = [Sales] - [Product Cost]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f7a6a770-1eeb-4728-b8b8-d8a3d377b7da
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Product Cost' = SUM ( Sales[Product Cost] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 266d0d73-5429-4fb6-96f4-befb8c5636ee
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Sales = SUM ( Sales[Sales Amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 8072a442-c7d4-4441-bd95-0acad31ee2f3
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Selected Region' = SELECTEDVALUE ( Organization[Region], "All regions" )
+		lineageTag: f109a2fb-485b-4f83-9c83-02094c5b66f3
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

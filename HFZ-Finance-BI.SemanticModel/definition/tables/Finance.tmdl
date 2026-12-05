@@ -1,0 +1,111 @@
+table Finance
+	lineageTag: a5c0f4d5-ac9e-438c-82b7-b499f0fa2f89
+
+	column FinanceKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e692abc-f2a6-4ea8-aeb2-0245011e8722
+		summarizeBy: count
+		sourceColumn: FinanceKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1cd2d90-2081-4a4c-8594-d1042ac6329e
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrganizationKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0c3f7aea-8c4c-4eb1-9fd7-d1d509d231f9
+		summarizeBy: none
+		sourceColumn: OrganizationKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentGroupKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b386e379-33f9-4264-8484-3f3ba5272725
+		summarizeBy: none
+		sourceColumn: DepartmentGroupKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7467e1a7-b56f-43d2-ac4a-d4182b0bada0
+		summarizeBy: none
+		sourceColumn: ScenarioKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8ac74a64-2532-4483-8d3a-825c910f2c61
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: 81d280a8-43f3-4218-b257-dea992602ca2
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PnL Amount'
+		dataType: double
+		isHidden
+		lineageTag: e403764e-ba78-4954-b314-da958d59485f
+		summarizeBy: sum
+		sourceColumn: PnL Amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Finance = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    fin_FactFinance = Source{[Schema="fin",Item="FactFinance"]}[Data]
+				in
+				    fin_FactFinance
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

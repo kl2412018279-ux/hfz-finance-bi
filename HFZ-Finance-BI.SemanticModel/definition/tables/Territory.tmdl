@@ -1,0 +1,49 @@
+table Territory
+	lineageTag: 1da2d9de-7903-4cc1-87f9-15e6a0d2836d
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: bfa464d0-b814-4b84-936a-2f56c0daab51
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Territory
+		dataType: string
+		lineageTag: 69868829-d4df-400a-95dd-13ea97d9a02a
+		summarizeBy: none
+		sourceColumn: Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 0d12b59a-650c-4afe-b55e-7e499f7e6f46
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Territory Group'
+		dataType: string
+		lineageTag: 8ed8ff2a-dfbb-443f-9a23-61020fdc54d0
+		summarizeBy: none
+		sourceColumn: Territory Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Territory = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    sales_DimTerritory = Source{[Schema="sales",Item="DimTerritory"]}[Data]
+				in
+				    sales_DimTerritory
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

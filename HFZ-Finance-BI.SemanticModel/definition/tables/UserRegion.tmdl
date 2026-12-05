@@ -1,0 +1,41 @@
+table UserRegion
+	isHidden
+	lineageTag: fd2067a2-6f64-4139-a1e6-21889c438482
+
+	column UserEmail
+		dataType: string
+		isHidden
+		lineageTag: 5472e8b6-6d75-44fb-a6be-5ff2d4a9b739
+		summarizeBy: none
+		sourceColumn: UserEmail
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: b2588428-8082-4643-b49c-35cf42663116
+		summarizeBy: none
+		sourceColumn: Region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UserRegion = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    sec_UserRegion = Source{[Schema="sec",Item="UserRegion"]}[Data]
+				in
+				    sec_UserRegion
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

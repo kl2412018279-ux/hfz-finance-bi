@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-MY
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Account","Date","Department","Organization","Scenario","Finance","Product","Territory","Sales","UserRegion","_Measures"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","CalcGroup","DevMode"]
+
+ref table Account
+ref table Date
+ref table Department
+ref table Organization
+ref table Scenario
+ref table Finance
+ref table Product
+ref table Territory
+ref table Sales
+ref table UserRegion
+ref table _Measures
+ref table 'Time Intelligence'
+
+ref role 'Regional Manager'
+ref role 'Finance HQ'
+
+ref cultureInfo en-US
+

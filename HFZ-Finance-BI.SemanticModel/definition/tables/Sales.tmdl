@@ -1,0 +1,104 @@
+table Sales
+	lineageTag: bd5b12a1-967e-4e6b-86d6-0ec3f96108be
+
+	column SalesOrderNumber
+		dataType: string
+		isHidden
+		lineageTag: d0b73998-89b8-47ac-80ee-77b844d344c5
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3cfb68f9-998b-4b5b-a2b7-9856b57fd992
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de842e7a-1033-4479-898a-a3c9625f962d
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9fd61a43-1336-4989-a94f-778c12b02d53
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1af8486-2f76-4af2-a8f3-c11a9102f738
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount'
+		dataType: decimal
+		isHidden
+		formatString: "RM"#,0.###############;-"RM"#,0.###############;"RM"#,0.###############
+		lineageTag: ece5fbcd-9b66-4dfb-ad0b-64bbd2a442ba
+		summarizeBy: sum
+		sourceColumn: Sales Amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-MY"}
+
+	column 'Product Cost'
+		dataType: decimal
+		isHidden
+		formatString: "RM"#,0.###############;-"RM"#,0.###############;"RM"#,0.###############
+		lineageTag: 69599bf6-4ed4-4099-a13a-e3d416fb222d
+		summarizeBy: sum
+		sourceColumn: Product Cost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-MY"}
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    sales_FactInternetSales = Source{[Schema="sales",Item="FactInternetSales"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(sales_FactInternetSales,{"SalesOrderLineNumber", "CustomerKey"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

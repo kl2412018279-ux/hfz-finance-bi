@@ -1,0 +1,33 @@
+table Scenario
+	lineageTag: 8d340760-8e9c-4ada-bbba-3014f1027362
+
+	column ScenarioKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 67c4e492-a3cf-448a-9bfa-fb0ebcc8204a
+		summarizeBy: none
+		sourceColumn: ScenarioKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scenario
+		dataType: string
+		lineageTag: 9b23ea48-fbaa-4164-90cf-81051391fab8
+		summarizeBy: none
+		sourceColumn: Scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Scenario = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    fin_DimScenario = Source{[Schema="fin",Item="DimScenario"]}[Data]
+				in
+				    fin_DimScenario
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

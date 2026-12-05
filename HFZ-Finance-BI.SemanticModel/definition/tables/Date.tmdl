@@ -1,0 +1,93 @@
+table Date
+	lineageTag: 35ece532-13fc-4d0e-8bd9-3d5051b8b71d
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ba2ed78e-8728-4c09-9a66-04af1e206e76
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: badf9608-e2b9-4a67-bf02-6c0cc84dcb69
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a60f2147-720d-476a-8fee-6e7a10e9915f
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter No'
+		dataType: int64
+		formatString: 0
+		lineageTag: 61213082-4ce7-401d-aa35-6eb0db2725cf
+		summarizeBy: none
+		sourceColumn: Quarter No
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: 642bc7bd-8e4c-4b93-b566-9021fa977b34
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		dataType: int64
+		formatString: 0
+		lineageTag: f5b073e8-fed4-49b4-b6f6-933c45b4e895
+		summarizeBy: none
+		sourceColumn: Month No
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: a9201d63-3588-40ff-ace9-402283d1c901
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month No'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: a793bc95-1848-41c2-a461-732102767329
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    fin_DimDate = Source{[Schema="fin",Item="DimDate"]}[Data]
+				in
+				    fin_DimDate
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+DEFINE
+    MEASURE '_Measures'[Actual] = CALCULATE ( SUM ( Finance[PnL Amount] ), Scenario[Scenario] = "Actual" )
+    MEASURE '_Measures'[Budget] = CALCULATE ( SUM ( Finance[PnL Amount] ), Scenario[Scenario] = "Budget" )
+    MEASURE '_Measures'[Variance] = [Actual] - [Budget]
+    MEASURE '_Measures'[Variance %] = DIVIDE ( [Variance], ABS ( [Budget] ) )
+    MEASURE '_Measures'[Revenue] = CALCULATE ( [Actual], Account[Account Type] = "Revenue" )
+    MEASURE '_Measures'[Expenses] = - CALCULATE ( [Actual], Account[Account Type] = "Expenditures" )
+    MEASURE '_Measures'[Net Margin %] = DIVIDE ( [Actual], [Revenue] )
+    MEASURE '_Measures'[Actual YTD] = TOTALYTD ( [Actual], 'Date'[Date] )
+    MEASURE '_Measures'[Actual LY] = CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+    MEASURE '_Measures'[YoY %] = DIVIDE ( [Actual] - [Actual LY], ABS ( [Actual LY] ) )
+    MEASURE '_Measures'[Actual Rolling 12M] = CALCULATE ( [Actual], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+    MEASURE '_Measures'[Sales] = SUM ( Sales[Sales Amount] )
+    MEASURE '_Measures'[Product Cost] = SUM ( Sales[Product Cost] )
+    MEASURE '_Measures'[Gross Profit] = [Sales] - [Product Cost]
+    MEASURE '_Measures'[Gross Margin %] = DIVIDE ( [Gross Profit], [Sales] )
+    MEASURE '_Measures'[Orders] = DISTINCTCOUNT ( Sales[SalesOrderNumber] )
+    MEASURE '_Measures'[Sales LY] = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+    MEASURE '_Measures'[Sales YoY %] = DIVIDE ( [Sales] - [Sales LY], [Sales LY] )
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year],
+    "Actual", [Actual],
+    "Budget", [Budget],
+    "Variance", [Variance],
+    "Variance %", [Variance %],
+    "Revenue", [Revenue],
+    "Sales", [Sales],
+    "Gross Margin %", [Gross Margin %]
+)
+ORDER BY 'Date'[Year]

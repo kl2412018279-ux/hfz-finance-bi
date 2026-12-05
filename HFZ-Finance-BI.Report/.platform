@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HFZ-Finance-BI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "26fc271b-c8cf-4fbd-8c16-2d59f58a4490"
+  }
+}

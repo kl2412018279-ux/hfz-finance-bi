@@ -1,0 +1,5 @@
+role 'Finance HQ'
+	modelPermission: read
+
+	annotation PBI_Id = abba8ba376ab4c22915f85c11263a11a
+

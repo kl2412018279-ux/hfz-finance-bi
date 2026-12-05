@@ -1,0 +1,49 @@
+table Product
+	lineageTag: efaac480-348d-4af1-a9b3-39bcc5b9cf7f
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1368f337-c7f6-4044-8f83-cdb1bdf6e09a
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: e3802e18-306d-4db4-b463-944fc2a31ee0
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 370d1fca-ba6f-429c-a945-e55656bd01af
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 463428c5-a652-414b-9adf-2b386341afb3
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    sales_DimProduct = Source{[Schema="sales",Item="DimProduct"]}[Data]
+				in
+				    sales_DimProduct
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

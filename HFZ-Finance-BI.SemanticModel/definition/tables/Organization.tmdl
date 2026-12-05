@@ -1,0 +1,49 @@
+table Organization
+	lineageTag: 136468b0-e7e7-4f18-97b8-d3a387f3f5d8
+
+	column OrganizationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c61370b-125f-4035-8c9a-d4b04d12c4e7
+		summarizeBy: none
+		sourceColumn: OrganizationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organization
+		dataType: string
+		lineageTag: 69cce6cc-e05c-4ba2-8eac-e325200691a8
+		summarizeBy: none
+		sourceColumn: Organization
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 06a95c77-b82c-4688-a26d-7219b417c2c1
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 21ca9fbe-1961-4774-96e1-483d9b4d1f1f
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Organization = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    fin_DimOrganization = Source{[Schema="fin",Item="DimOrganization"]}[Data]
+				in
+				    fin_DimOrganization
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

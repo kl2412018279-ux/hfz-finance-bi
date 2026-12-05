@@ -1,0 +1,74 @@
+table Account
+	lineageTag: 633a1ab6-ba62-4b5c-9972-2693a8ef8ae0
+
+	column AccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e7b95e1-04ca-40e0-bd42-1defc78e337d
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		lineageTag: adef2c02-5a8b-440f-b492-4f5571ee6ab8
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Type'
+		dataType: string
+		lineageTag: 77b28851-44c5-409a-9f0b-d7eb7d90a43b
+		summarizeBy: none
+		sourceColumn: Account Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account L1'
+		dataType: string
+		lineageTag: da8fc900-fc52-4451-addb-21bddd4551e6
+		summarizeBy: none
+		sourceColumn: Account L1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account L2'
+		dataType: string
+		lineageTag: 469767aa-c42b-4c53-bb8c-00c42641daf1
+		summarizeBy: none
+		sourceColumn: Account L2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account L3'
+		dataType: string
+		lineageTag: 64840535-a1ee-4cd9-99d8-f83906c05d01
+		summarizeBy: none
+		sourceColumn: Account L3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account L4'
+		dataType: string
+		lineageTag: 6fc15189-8f7d-43cf-9860-219f5c334fa3
+		summarizeBy: none
+		sourceColumn: Account L4
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Account = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorksDW2022"),
+				    fin_DimAccount = Source{[Schema="fin",Item="DimAccount"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(fin_DimAccount,{"Level"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
