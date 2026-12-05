@@ -1,0 +1,74 @@
+// =====================================================================
+// HFZ Finance BI - DAX
+// Paste into Power BI DAX query view to recreate and test the measures.
+// =====================================================================
+
+DEFINE
+    // ---------- Finance (P&L) ----------
+    MEASURE '_Measures'[Actual] = CALCULATE ( SUM ( Finance[PnL Amount] ), Scenario[Scenario] = "Actual" )
+    MEASURE '_Measures'[Budget] = CALCULATE ( SUM ( Finance[PnL Amount] ), Scenario[Scenario] = "Budget" )
+    MEASURE '_Measures'[Variance] = [Actual] - [Budget]
+    MEASURE '_Measures'[Variance %] = DIVIDE ( [Variance], ABS ( [Budget] ) )
+    MEASURE '_Measures'[Revenue] = CALCULATE ( [Actual], Account[Account Type] = "Revenue" )
+    MEASURE '_Measures'[Expenses] = - CALCULATE ( [Actual], Account[Account Type] = "Expenditures" )
+    MEASURE '_Measures'[Net Margin %] = DIVIDE ( [Actual], [Revenue] )
+
+    // ---------- Time intelligence ----------
+    MEASURE '_Measures'[Actual YTD] = TOTALYTD ( [Actual], 'Date'[Date] )
+    MEASURE '_Measures'[Actual LY] = CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+    MEASURE '_Measures'[YoY %] = DIVIDE ( [Actual] - [Actual LY], ABS ( [Actual LY] ) )
+    MEASURE '_Measures'[Actual Rolling 12M] =
+        CALCULATE ( [Actual], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+
+    // ---------- Sales ----------
+    MEASURE '_Measures'[Sales] = SUM ( Sales[Sales Amount] )
+    MEASURE '_Measures'[Product Cost] = SUM ( Sales[Product Cost] )
+    MEASURE '_Measures'[Gross Profit] = [Sales] - [Product Cost]
+    MEASURE '_Measures'[Gross Margin %] = DIVIDE ( [Gross Profit], [Sales] )
+    MEASURE '_Measures'[Orders] = DISTINCTCOUNT ( Sales[SalesOrderNumber] )
+    MEASURE '_Measures'[Sales LY] = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+    MEASURE '_Measures'[Sales YoY %] = DIVIDE ( [Sales] - [Sales LY], [Sales LY] )
+
+    // ---------- Helpers ----------
+    MEASURE '_Measures'[Selected Region] = SELECTEDVALUE ( Organization[Region], "All regions" )
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year],
+    "Actual", [Actual],
+    "Budget", [Budget],
+    "Variance %", [Variance %],
+    "Sales", [Sales],
+    "Gross Margin %", [Gross Margin %]
+)
+ORDER BY 'Date'[Year]
+
+
+// =====================================================================
+// Calculation group: 'Time Intelligence'[Time]
+// =====================================================================
+// Current   = SELECTEDMEASURE()
+// YTD       = CALCULATE ( SELECTEDMEASURE(), DATESYTD ( 'Date'[Date] ) )
+// Last Year = CALCULATE ( SELECTEDMEASURE(), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+// YoY %     = VAR cur = SELECTEDMEASURE()
+//             VAR ly  = CALCULATE ( SELECTEDMEASURE(), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+//             RETURN DIVIDE ( cur - ly, ABS ( ly ) )
+//             (dynamic format string: "0.0%")
+
+
+// =====================================================================
+// Row-level security - role "Regional Manager"
+// =====================================================================
+// Table Organization:
+//   [Region] = LOOKUPVALUE ( UserRegion[Region], UserRegion[UserEmail], USERPRINCIPALNAME() )
+//
+// Table Territory:
+//   [Territory Group] =
+//       SWITCH (
+//           LOOKUPVALUE ( UserRegion[Region], UserRegion[UserEmail], USERPRINCIPALNAME() ),
+//           "North America Operations", "North America",
+//           "European Operations",      "Europe",
+//           "Pacific Operations",       "Pacific"
+//       )
+//
+// Role "Finance HQ": no filter (sees all regions).
